@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOC - Spesialis Tunik Olahraga Printing & Konveksi Kustom</title>
+    <meta name="description" content="KOC adalah konveksi spesialis pembuatan tunik olahraga printing, jersey, dan pakaian olahraga kustom untuk komunitas, Persit, perusahaan, dan grup senam.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ikon (Ionicons) -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0f766e;
+        }
+        /* Custom pattern for hero */
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0d9488', // Teal-600
+                            dark: '#0f766e',   // Teal-700
+                            darker: '#134e4a', // Teal-900
+                        },
+                        secondary: {
+                            DEFAULT: '#f59e0b', // Amber-500
+                            hover: '#d97706',   // Amber-600
+                        },
+                        whatsapp: '#25D366',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- ===== Header/Navigasi ===== -->
+    <header class="bg-white/90 sticky top-0 z-50 shadow-sm backdrop-blur-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-primary-darker tracking-tighter">
+                KOC
+            </a>
+            
+            <!-- Navigasi Desktop -->
+            <div class="hidden lg:flex space-x-6 items-center">
+                <a href="#beranda" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Beranda</a>
+                <a href="#keunggulan" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Keunggulan</a>
+                <a href="#galeri" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Galeri</a>
+                <a href="#profil" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Profil</a>
+                <a href="#testimoni" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Testimoni</a>
+                <a href="#cara-pesan" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Cara Pesan</a>
+                <a href="#produk-lain" class="text-gray-600 hover:text-primary transition duration-300 font-medium">Lainnya</a>
+            </div>
+            
+            <!-- Tombol CTA -->
+            <a href="https://wa.me/628123456789" target="_blank" class="hidden md:flex items-center bg-whatsapp hover:bg-green-600 text-white font-bold py-2 px-5 rounded-full transition duration-300 shadow-lg">
+                <ion-icon name="logo-whatsapp" class="mr-2 text-xl"></ion-icon>
+                Konsultasi
+            </a>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-button" class="lg:hidden text-gray-700 text-3xl">
+                <ion-icon name="menu-outline"></ion-icon>
+            </button>
+        </nav>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-xl absolute top-full left-0 w-full border-t border-gray-100">
+            <div class="flex flex-col p-4 space-y-2">
+                <a href="#beranda" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Beranda</a>
+                <a href="#keunggulan" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Keunggulan</a>
+                <a href="#galeri" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Galeri</a>
+                <a href="#profil" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Profil</a>
+                <a href="#testimoni" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Testimoni</a>
+                <a href="#cara-pesan" class="px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">Cara Pesan</a>
+                <a href="https://wa.me/628123456789" class="bg-whatsapp text-white text-center font-bold py-3 rounded-lg flex items-center justify-center">
+                    <ion-icon name="logo-whatsapp" class="mr-2 text-xl"></ion-icon> Chat Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== Hero Section ===== -->
+        <section id="beranda" class="relative bg-gradient-to-br from-primary-darker via-primary-dark to-primary pt-20 pb-28 md:pt-32 md:pb-40 text-white overflow-hidden hero-pattern">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in text-center lg:text-left">
+                        <span class="inline-block bg-secondary/90 text-primary-darker text-xs font-bold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">Premium Quality Sportswear</span>
+                        <h1 class="text-4xl md:text-6xl font-extrabold !leading-tight mb-6">
+                            Spesialis Tunik Olahraga <span class="text-secondary">Printing Kustom</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-100 mb-10 max-w-xl mx-auto lg:mx-0">
+                            Wujudkan seragam eksklusif untuk komunitas, Persit, dan instansi Anda. Bahan dry-fit premium yang adem, jahitan kuat, dan desain tanpa batas.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#galeri" class="bg-secondary hover:bg-secondary-hover text-primary-darker font-extrabold py-4 px-10 rounded-full text-lg transition duration-300 shadow-xl transform hover:-translate-y-1">
+                                Lihat Koleksi
+                            </a>
+                            <a href="#cara-pesan" class="bg-white/10 backdrop-blur-sm border-2 border-white/30 hover:bg-white/20 text-white font-bold py-4 px-10 rounded-full text-lg transition duration-300">
+                                Cara Pesan
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Image Mockup -->
+                    <div class="hidden lg:block relative fade-in">
+                        <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 transform rotate-2 hover:rotate-0 transition-transform duration-700">
+                             <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=800" alt="Sportswear KOC" class="w-full h-auto" onerror="this.src='https://via.placeholder.com/800x1000?text=KOC+Tunik+Olahraga'">
+                        </div>
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl animate-pulse"></div>
+                        <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-primary-darker/50 rounded-full blur-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Keunggulan ===== -->
+        <section id="keunggulan" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Mengapa Memilih KOC?</h2>
+                    <div class="w-20 h-1.5 bg-secondary mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors border border-gray-100 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary text-white rounded-2xl mb-6 shadow-lg shadow-primary/20">
+                            <ion-icon name="shirt-outline" class="text-3xl"></ion-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Ahli Tunik</h3>
+                        <p class="text-gray-600 text-sm">Pola khusus tunik olahraga yang longgar, sopan, namun tetap fleksibel untuk bergerak.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors border border-gray-100 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary text-white rounded-2xl mb-6 shadow-lg shadow-primary/20">
+                            <ion-icon name="color-filter-outline" class="text-3xl"></ion-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Sublimasi Tajam</h3>
+                        <p class="text-gray-600 text-sm">Warna cetakan meresap ke serat kain. Tidak pecah, tidak luntur, dan tetap bernapas (breathable).</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors border border-gray-100 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary text-white rounded-2xl mb-6 shadow-lg shadow-primary/20">
+                            <ion-icon name="timer-outline" class="text-3xl"></ion-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Tepat Waktu</h3>
+                        <p class="text-gray-600 text-sm">Sistem produksi terintegrasi memastikan pesanan selesai sesuai jadwal kesepakatan.</p>
+                    </div>
+                    <div class="p-8 rounded-2xl bg-gray-50 hover:bg-primary/5 transition-colors border border-gray-100 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-primary text-white rounded-2xl mb-6 shadow-lg shadow-primary/20">
+                            <ion-icon name="flash-outline" class="text-3xl"></ion-icon>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Min Order Rendah</h3>
+                        <p class="text-gray-600 text-sm">Mulai dari 12 pcs saja Anda sudah bisa memiliki seragam kustom desain sendiri.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Galeri Portfolio ===== -->
+        <section id="galeri" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-primary font-bold uppercase tracking-wider text-sm">Hasil Produksi Kami</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2">Portfolio Tunik Unggulan</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Item 1 -->
+                    <div class="group relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=600" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-darker/80 to-transparent flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="text-xl font-bold">Tunik Persit Candra Kirana</h4>
+                            <p class="text-sm text-gray-200">Motif Gradasi Biru-Tosca</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="group relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img src="https://images.unsplash.com/photo-1539109132304-391550218bfa?auto=format&fit=crop&q=80&w=600" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-darker/80 to-transparent flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="text-xl font-bold">Seragam Senam Aerobik</h4>
+                            <p class="text-sm text-gray-200">Motif Floral Geometris</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="group relative overflow-hidden rounded-2xl shadow-lg bg-white">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600" class="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-darker/80 to-transparent flex flex-col justify-end p-6 text-white translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <h4 class="text-xl font-bold">Tunik Instansi Pemerintah</h4>
+                            <p class="text-sm text-gray-200">Desain Formal Sporty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Profil & Legalitas ===== -->
+        <section id="profil" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">Profil Perusahaan & Legalitas</h2>
+                        <p class="text-gray-600 mb-8 text-lg">
+                            KOC Originalbliss telah beroperasi sejak 2020 sebagai manufaktur pakaian olahraga terpercaya. Kami memadukan teknologi cetak modern dengan keahlian jahit konvensional untuk hasil produk yang sempurna.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                                <ion-icon name="shield-checkmark" class="text-primary text-2xl mr-4"></ion-icon>
+                                <div>
+                                    <h4 class="font-bold">NIB Terdaftar</h4>
+                                    <p class="text-xs text-gray-500 tracking-tight">Nomor Induk Berusaha Resmi (OSS RBA)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                                <ion-icon name="location" class="text-primary text-2xl mr-4"></ion-icon>
+                                <div>
+                                    <h4 class="font-bold">Workshop Mandiri</h4>
+                                    <p class="text-xs text-gray-500">Produksi dikerjakan di workshop sendiri, bukan dilempar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+                        <div class="bg-primary/10 p-10 rounded-3xl text-center">
+                            <span class="block text-4xl font-extrabold text-primary mb-2">500+</span>
+                            <span class="text-sm text-gray-600 font-medium">Klien Komunitas</span>
+                        </div>
+                        <div class="bg-secondary/10 p-10 rounded-3xl text-center">
+                            <span class="block text-4xl font-extrabold text-secondary mb-2">10k+</span>
+                            <span class="text-sm text-gray-600 font-medium">Pcs Produksi/Thn</span>
+                        </div>
+                        <div class="bg-gray-100 p-10 rounded-3xl text-center col-span-2">
+                            <p class="italic text-gray-500 font-medium">"Mengutamakan kepuasan pelanggan melalui kualitas jahitan dan ketepatan waktu."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Testimoni ===== -->
+        <section id="testimoni" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold text-gray-900">Kata Mereka Tentang KOC</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testi 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex text-secondary mb-4">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                        </div>
+                        <p class="text-gray-600 italic mb-6">"Bahan tuniknya beneran adem buat senam outdoor. Warnanya juga cerah persis sama yang diajuin di desain."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary/20 rounded-full mr-3"></div>
+                            <span class="font-bold">Ibu Maya</span>
+                        </div>
+                    </div>
+                    <!-- Testi 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex text-secondary mb-4">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                        </div>
+                        <p class="text-gray-600 italic mb-6">"Fast response banget adminnya. Recomended buat yang mau bikin jersey grup futsal atau tunik senam kantor."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary/20 rounded-full mr-3"></div>
+                            <span class="font-bold">Bpk. Irfan</span>
+                        </div>
+                    </div>
+                    <!-- Testi 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex text-secondary mb-4">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                        </div>
+                        <p class="text-gray-600 italic mb-6">"Pengerjaannya cepat, harganya juga masuk akal buat kualitas premium kayak gini. Next order lagi."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary/20 rounded-full mr-3"></div>
+                            <span class="font-bold">Siska (Komunitas Lari)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Cara Pesan & FAQ ===== -->
+        <section id="cara-pesan" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                    <!-- Workflow -->
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-10 text-gray-900">Alur Pemesanan (PO)</h2>
+                        <div class="space-y-8 relative">
+                            <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-100"></div>
+                            
+                            <div class="relative flex items-start gap-6">
+                                <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0 z-10 font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Konsultasi Desain</h4>
+                                    <p class="text-sm text-gray-600">Diskusikan ide desain, bahan, dan jumlah via WhatsApp.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex items-start gap-6">
+                                <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0 z-10 font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Down Payment (DP)</h4>
+                                    <p class="text-sm text-gray-600">Pembayaran DP 50% untuk memulai proses desain fix & produksi.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex items-start gap-6">
+                                <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0 z-10 font-bold">3</div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Produksi (2-3 Minggu)</h4>
+                                    <p class="text-sm text-gray-600">Proses printing, cutting, dan jahit dengan QC ketat.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex items-start gap-6">
+                                <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0 z-10 font-bold">4</div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Pelunasan & Kirim</h4>
+                                    <p class="text-sm text-gray-600">Konfirmasi hasil jadi via foto, pelunasan, lalu pengiriman.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div>
+                        <h2 class="text-3xl font-extrabold mb-10 text-gray-900">Pertanyaan Umum</h2>
+                        <div class="space-y-4">
+                            <details class="group bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+                                <summary class="p-6 cursor-pointer font-bold flex justify-between items-center list-none">
+                                    Minimal order berapa?
+                                    <ion-icon name="chevron-down-outline" class="group-open:rotate-180 transition-transform"></ion-icon>
+                                </summary>
+                                <div class="px-6 pb-6 text-gray-600 text-sm">Minimal order 12 pcs (1 lusin) per satu desain dan satu jenis bahan.</div>
+                            </details>
+                            <details class="group bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+                                <summary class="p-6 cursor-pointer font-bold flex justify-between items-center list-none">
+                                    Bisa bantu buatkan desain?
+                                    <ion-icon name="chevron-down-outline" class="group-open:rotate-180 transition-transform"></ion-icon>
+                                </summary>
+                                <div class="px-6 pb-6 text-gray-600 text-sm">Bisa! Kami menyediakan jasa desain gratis untuk pemesanan minimal order.</div>
+                            </details>
+                            <details class="group bg-gray-50 rounded-xl overflow-hidden border border-gray-100">
+                                <summary class="p-6 cursor-pointer font-bold flex justify-between items-center list-none">
+                                    Apa saja jenis bahannya?
+                                    <ion-icon name="chevron-down-outline" class="group-open:rotate-180 transition-transform"></ion-icon>
+                                </summary>
+                                <div class="px-6 pb-6 text-gray-600 text-sm">Kami menggunakan bahan dryfit berkualitas seperti Milano, Benzema, dan Jarum yang sangat nyaman untuk olahraga.</div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Produk Lainnya ===== -->
+        <section id="produk-lain" class="py-24 bg-gray-900 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-extrabold mb-12">Produk Konveksi Lainnya</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <h4 class="font-bold">Jersey Futsal</h4>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <h4 class="font-bold">Jaket Printing</h4>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <h4 class="font-bold">Kaos Kerah (Polo)</h4>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <h4 class="font-bold">Jersey Sepeda</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Kontak CTA ===== -->
+        <section id="kontak" class="py-24 bg-primary text-white relative overflow-hidden">
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-8">Siap Memulai Proyek Anda?</h2>
+                <p class="text-xl opacity-90 mb-12 max-w-2xl mx-auto">Konsultasikan kebutuhan seragam olahraga Anda dengan tim profesional kami secara gratis.</p>
+                <a href="https://wa.me/628123456789" class="bg-secondary hover:bg-secondary-hover text-primary-darker font-black py-5 px-12 rounded-full text-xl inline-flex items-center shadow-2xl transition-all hover:scale-105 active:scale-95">
+                    <ion-icon name="logo-whatsapp" class="mr-3 text-3xl"></ion-icon> Hubungi Via WhatsApp
+                </a>
+            </div>
+            <div class="absolute inset-0 hero-pattern opacity-10"></div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-gray-950 text-gray-400 py-20 border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                <div>
+                    <h3 class="text-2xl font-black text-white mb-6">KOC</h3>
+                    <p class="text-sm leading-relaxed">Pusat konveksi dan printing pakaian olahraga kustom berkualitas tinggi dengan pelayanan profesional dan desain modern.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Menu</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#beranda" class="hover:text-primary transition-colors">Beranda</a></li>
+                        <li><a href="#keunggulan" class="hover:text-primary transition-colors">Keunggulan</a></li>
+                        <li><a href="#galeri" class="hover:text-primary transition-colors">Galeri</a></li>
+                        <li><a href="#profil" class="hover:text-primary transition-colors">Profil</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Kontak</h4>
+                    <p class="text-sm mb-4">📍 Bandung, Jawa Barat, Indonesia</p>
+                    <p class="text-sm mb-4">📞 0812-3456-789</p>
+                    <p class="text-sm">✉️ info@koc-original.com</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/5 text-center text-xs">
+                &copy; <span id="year"></span> KOC Originalbliss. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.onclick = () => {
+            mobileMenu.classList.toggle('hidden');
+        };
+
+        // Close menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.onclick = () => mobileMenu.classList.add('hidden');
+        });
+
+        // Set Year
+        document.getElementById('year').innerText = new Date().getFullYear();
+    </script>
+</body>
+</html>
